@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# 機密設定與環境清單 (切勿提交至 Git！)
+config.yaml
+devices.txt
+.env
+.env.*
+!.env.example
+
+# 執行期 Session Log (內含設備互動紀錄與潛在敏感資訊)
+logs/
+log_*.txt
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

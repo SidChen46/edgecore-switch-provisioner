@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <rect width="1200" height="300" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="2"/>
+  <text x="40" y="42" fill="#E2E8F0" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="17" font-weight="700">自動化批次開通與標準化部署流程 (Zero-Touch Switch Provisioning Pipeline)</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <g font-family="Segoe UI, Microsoft JhengHei, sans-serif">
+    <!-- Step 1 -->
+    <rect x="36" y="96" width="180" height="120" rx="10" fill="#152033" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="126" y="124" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">STEP 1</text>
+    <text x="126" y="150" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">載入設定與清單</text>
+    <text x="126" y="176" text-anchor="middle" fill="#94A3B8" font-size="12">config.yaml + .env</text>
+    <text x="126" y="196" text-anchor="middle" fill="#94A3B8" font-size="12">devices.txt 批次 IP</text>
+
+    <line x1="216" y1="156" x2="252" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="260" y="96" width="190" height="120" rx="10" fill="#152033" stroke="#818CF8" stroke-width="1.5"/>
+    <text x="355" y="124" text-anchor="middle" fill="#818CF8" font-size="12" font-weight="700">STEP 2</text>
+    <text x="355" y="150" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">TCP 埠號智慧探測</text>
+    <text x="355" y="176" text-anchor="middle" fill="#34D399" font-size="12">Port 22 開啟 → SSH</text>
+    <text x="355" y="196" text-anchor="middle" fill="#FBBF24" font-size="12">僅 Port 23 → Telnet 升級</text>
+
+    <line x1="450" y1="156" x2="486" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <rect x="494" y="96" width="205" height="120" rx="10" fill="#152033" stroke="#34D399" stroke-width="1.5"/>
+    <text x="596" y="124" text-anchor="middle" fill="#34D399" font-size="12" font-weight="700">STEP 3</text>
+    <text x="596" y="150" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">雙順位驗證與開通</text>
+    <text x="596" y="176" text-anchor="middle" fill="#94A3B8" font-size="12">主密碼 / 備援密碼自動切換</text>
+    <text x="596" y="196" text-anchor="middle" fill="#94A3B8" font-size="12">Host Key 生成 &amp; 密碼升級</text>
+
+    <line x1="699" y1="156" x2="735" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 4 -->
+    <rect x="743" y="96" width="205" height="120" rx="10" fill="#152033" stroke="#A78BFA" stroke-width="1.5"/>
+    <text x="845" y="124" text-anchor="middle" fill="#A78BFA" font-size="12" font-weight="700">STEP 4</text>
+    <text x="845" y="150" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">套用資安標準組態</text>
+    <text x="845" y="176" text-anchor="middle" fill="#94A3B8" font-size="12">TZ / NTP / Remote Syslog</text>
+    <text x="845" y="196" text-anchor="middle" fill="#94A3B8" font-size="12">SNMPv2c 清理 + SNMPv3 加密</text>
+
+    <line x1="948" y1="156" x2="984" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 5 -->
+    <rect x="992" y="96" width="172" height="120" rx="10" fill="#152033" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="1078" y="124" text-anchor="middle" fill="#FBBF24" font-size="12" font-weight="700">STEP 5</text>
+    <text x="1078" y="150" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">寫入開機檔與稽核</text>
+    <text x="1078" y="176" text-anchor="middle" fill="#94A3B8" font-size="12">startup-config 確認</text>
+    <text x="1078" y="196" text-anchor="middle" fill="#94A3B8" font-size="12">輸出摘要 &amp; logs/</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+# ==============================================================================
+# Edgecore Switch Provisioner 設定範本 (config.example.yaml)
+# 使用方式：請複製此檔案為 config.yaml 並填入真實環境參數（config.yaml 已被 .gitignore 排除）
+# 提示：所有密碼欄位亦可透過 .env 或系統環境變數覆寫，避免明文留存
+# ==============================================================================
+
+auth:
+  username: "admin"
+  # 第 1 順位密碼：優先嘗試登入；若以備援密碼登入成功，會自動將設備密碼更新為此密碼
+  # 環境變數覆寫：SWITCH_TARGET_PASSWORD
+  target_password: "CHANGE_ME_STRONG_PASSWORD"
+  # 第 2 順位密碼（選用）：第 1 順位失敗時改用此預設/舊密碼登入
+  # 環境變數覆寫：SWITCH_FALLBACK_PASSWORD
+  fallback_password: "CHANGE_ME_FALLBACK_PASSWORD"
+
+connection:
+  timeout: 25
+  log_dir: "logs"
+
+timezone:
+  # 使用數值格式以相容 Edgecore ECS4150 / ecCLOUD mgmtd Lua 代理程式
+  name: "GMT+08:00"
+  hours: 8
+  minutes: 0
+
+ntp:
+  servers:
+    - "192.0.2.10"
+
+syslog:
+  host: "192.0.2.20"
+  port: 514
+  # Level 6 (Informational) 保留完整稽核軌跡與登入/登出紀錄
+  trap_level: 6
+
+snmp:
+  enabled: true
+  disable_auth_traps: true
+  enable_link_traps: true
+  # 欲清除的舊版 / 預設 Community 字串
+  remove_communities:
+    - "public"
+    - "private"
+    - "LegacyNMS"
+  # 欲保留或新增的內部 Community 字串（若全面改用 SNMPv3 可留空 []）
+  add_communities:
+    - "CHANGE_ME_INTERNAL_COMMUNITY"
+  v3:
+    enabled: true
+    view: "LibreNMS"
+    group: "LibreNMS_Group"
+    user: "LibreNMS_User"
+    auth_protocol: "sha"
+    priv_protocol: "aes128"
+    # 環境變數覆寫：SNMPV3_AUTH_PASSWORD / SNMPV3_PRIV_PASSWORD
+    auth_password: "CHANGE_ME_SNMPV3_AUTH_KEY"
+    priv_password: "CHANGE_ME_SNMPV3_PRIV_KEY"
+
+# 額外自訂 CLI 組態指令（選用）
+extra_commands: []
